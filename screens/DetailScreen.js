@@ -1,15 +1,14 @@
 import React from 'react';
-import { View, Text, Button } from 'react-native';
+import { View, Text } from 'react-native';
 
-export default function DetailScreen({ route, navigation }) {
-  const { message } = route.params;
+export default function DetailScreen({ route }) {
+  const { user } = route.params;
 
   return (
     <View>
-      <Text>Detail Screen</Text>
-      <Text>{message}</Text>
-
-      <Button title="Go Back" onPress={() => navigation.goBack()} />
+      <Text>Nome: {user.name.first}</Text>
+      <Text>Email: {user.email}</Text>
+      <Text>País: {user.location.country}</Text>
     </View>
   );
 }
